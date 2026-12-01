@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
-import random #ランダムデータ作成のためのライブラリ
+import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime # 日付関係
 
 app = Flask(__name__)
 
@@ -9,10 +10,10 @@ def index():
     return render_template('index.html')
 
 # 2.じゃんけんアプリの入力フォーム
-@app.route('/janken')
-def janken():
+@app.route('/uranai')
+def uranai():
     # じゃんけんの入力画面のテンプレートを呼び出し
-    return render_template('janken_form.html')
+    return render_template('uranai_form.html')
 
 # 3.じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods = ["POST"])
