@@ -34,11 +34,14 @@ def janken_play():
     # じゃんけん処理
     is_settai = bool(request.form.get('is_settai'))
 
+    is_win = False
+
     if is_settai:
         if hand  is None:
             hand = "rock"
-            cpu = "scissor"
-        elif hand == "rock":
+
+        # cpuが必ず負けるように
+        if hand == "rock":
             cpu = "scissor"
         elif hand == "scissor":
             cpu = "paper"
@@ -53,16 +56,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else :
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -72,7 +78,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     # portは適宜変えてください
