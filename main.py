@@ -40,13 +40,14 @@ def uranai_play():
 
 
     if uranai_result == 1:
+        luck = " "
         result_message = "入力不備で占えませんでした"
 
     else:
         absol = abs(today_int - birth_int)
         result_num = (absol * len(name))%5
         uranai_result = result_table[result_num]
-        result_message, luck = get_message(uranai_result)
+        luck, result_message = get_message(uranai_result)
 
 
     return render_template('uranai_play.html',
@@ -78,7 +79,9 @@ def get_message(score):
         message = "今日は何をしてもうまくいきそう！"
         return luck,message
     else:
-        return "占えませんでした"
+        luck = " "
+        message = "占えませんでした"
+        return luck,message
 
 if __name__ == '__main__':
     # portは適宜変えてください
